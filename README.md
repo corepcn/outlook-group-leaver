@@ -10,7 +10,7 @@ No information is gathered, no metrics or stats are sent to any third party.
 
 Microsoft's OneDrive, email, calendar and groups services are easy targets for spammers. In 2025 there was a wave of OneDrive spam that filled the "Shared with you" section with adult content and spam links in PDFs. There was no way to opt out or block these invitations, and OneDrive didn't have a way to multi-select or report these spam invitations. This situation was remediated some time in early 2026.
 
-For much of 2025 and 2026 I also found my account had been added to spammer "Groups" with 50 users each. This not only leaves you vulnerable to even more spam (as 49 other people in each group now have your email address) but this "Groups" feature was further exploited to add calendars to your Outlook calendar. Spammers could now add seemingly legitimate Teams meetings to your Outlook calendar.
+For much of 2025 and 2026 I also found my account had been added to spammer "Groups" with 50 users each. This not only leaves you vulnerable to even more spam (as 49 other people in each group now have your email address) but this "Groups" feature was further exploited to add calendars to your Outlook. Spammers could now add seemingly legitimate Teams meetings to your Outlook calendar.
 
 Microsoft's Outlook REST API was decommissioned in 2024. The Microsoft Graph API for Outlook does not support editing or leaving groups in personal Outlook.com accounts. This Add-on is a stopgap for Outlook.com users until Microsoft patches the vulnerability on their end.
 
