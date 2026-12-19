@@ -21,6 +21,7 @@ GitHub Actions produces an unsigned `.xpi` and a source `.zip` for temporary tes
 The packaging workflow includes only extension runtime files and the license, so repository documentation and Git history are not part of the XPI. It preserves the project's public attribution and manifest metadata.
 
 1. Download and extract the ZIP file.
+
 2. In Firefox, open `about:debugging`
 <img width="467" height="87" alt="image" src="https://github.com/user-attachments/assets/a9f64b2d-c42b-4b8f-a279-339a7771c89a" />
 
