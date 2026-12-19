@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Outlook Group Leaver",
+  "version": "2.8.0",
+  "description": "Review and leave unwanted Outlook.com groups, preserving the default 'Your family' group.",
+  "permissions": ["activeTab", "tabs", "storage"],
+  "host_permissions": ["https://outlook.live.com/*"],
+  "content_scripts": [{"matches": ["https://outlook.live.com/*"], "js": ["content.js"], "run_at": "document_idle"}],
+  "action": {"default_title": "Outlook Group Leaver", "default_popup": "popup.html"},
+  "browser_specific_settings": {"gecko": {"id": "outlook-group-leaver@local.example"}}
+}

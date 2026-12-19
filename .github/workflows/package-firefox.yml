@@ -1,0 +1,71 @@
+name: Package Firefox extension
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Package Firefox builds
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import shutil
+          import zipfile
+          from pathlib import Path
+
+          root = Path.cwd()
+          stage = root / "firefox-package"
+          stage.mkdir(exist_ok=True)
+
+          # Only runtime files and the required license enter the distributable.
+          for name in ("manifest.json", "popup.html", "popup.js", "content.js", "LICENSE"):
+              shutil.copy2(root / name, stage / name)
+
+          manifest = json.loads((stage / "manifest.json").read_text(encoding="utf-8"))
+          version = manifest["version"]
+          dist = root / "dist"
+          dist.mkdir(parents=True, exist_ok=True)
+          artifacts = (
+              dist / f"outlook-group-leaver-{version}.xpi",
+              dist / f"outlook-group-leaver-{version}.zip",
+          )
+          expected = {"manifest.json", "popup.html", "popup.js", "content.js", "LICENSE"}
+          for artifact in artifacts:
+              with zipfile.ZipFile(artifact, "w", zipfile.ZIP_DEFLATED) as archive:
+                  for path in sorted(stage.iterdir()):
+                      if path.is_file():
+                          archive.write(path, path.name)
+
+              with zipfile.ZipFile(artifact) as archive:
+                  packaged = set(archive.namelist())
+                  if packaged != expected:
+                      raise SystemExit(
+                          f"Unexpected contents in {artifact.name}: {sorted(packaged)}"
+                      )
+                  packaged_manifest = json.loads(archive.read("manifest.json"))
+                  if packaged_manifest["version"] != version:
+                      raise SystemExit(f"Manifest version mismatch in {artifact.name}")
+          PY
+
+      - name: Upload Firefox extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: outlook-group-leaver-builds
+          path: |
+            dist/outlook-group-leaver-*.xpi
+            dist/outlook-group-leaver-*.zip
+          if-no-files-found: error
+          retention-days: 30

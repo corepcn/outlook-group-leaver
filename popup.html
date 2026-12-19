@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+/* Firefox action popups auto-size their viewport to content. Avoid viewport-relative heights here. */
+html{width:350px;height:590px;min-height:590px;max-height:590px;overflow:hidden}
+body{font:14px system-ui,sans-serif;width:350px;height:590px;min-height:590px;max-height:590px;margin:0;padding:0;color:#1c2530;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+h2{margin:0 0 8px;font-size:18px}
+p{line-height:1.4}
+button{padding:5px 10px;margin:3px 5px 3px 0;cursor:pointer;border:1px solid #4c647b;border-radius:5px;background:#eaf3ff;color:#102a4b}
+button:disabled{opacity:.5;cursor:default}
+#stop{background:#ffe9e9}
+.header{padding:8px 14px 2px;flex:none}
+.header p{margin:4px 0;line-height:1.25}
+.scrollArea{flex:1 1 auto;min-height:180px;display:flex;flex-direction:column;overflow:hidden;padding:0 14px}
+#names{flex:1 1 auto;min-height:145px;max-height:none;overflow-y:auto;list-style:none;padding:4px 0;margin:6px 0;scrollbar-width:thin}
+#names li{padding:3px 2px}
+#names label{display:flex;align-items:flex-start;gap:7px;margin:0;overflow-wrap:anywhere}
+#names input{flex:none;margin-top:3px}
+.selection{padding:7px;background:#eef3f8;border-radius:6px;margin-top:6px;flex:none}
+.selection label{margin:0}
+#selectedCount{font-size:12px;color:#435162;margin:5px 0}
+.actions{padding:4px 14px 2px;flex:none;border-top:1px solid #dde3e9;background:#fff}
+.actions label{display:block;margin:5px 0}
+#status{white-space:pre-wrap;font-size:12px;background:#f0f3f6;padding:5px;border-radius:5px;max-height:42px;overflow-y:auto;margin:3px 0}
+small{color:#53616e;font-size:12px;display:block}
+.count{padding:6px;margin:5px 0;background:#e8f3ed;border:1px solid #a4ceb2;border-radius:6px;font-weight:700;color:#16482b}
+.copyright{flex:none;padding:6px 14px;margin:0;text-align:center;color:#52606b;font-size:12px;border-top:1px solid #dde3e9;background:#fff}
+</style></head>
+<body>
+<header class="header">
+<h2>Outlook Group Leaver</h2>
+<div class="count" role="status" aria-live="polite">Successfully processed: <span id="processed">0</span></div>
+<small id="savedNotice" aria-live="polite"></small>
+<p>Scans visible group entries. <strong>Your family</strong> is always protected (case-insensitive).</p>
+<button id="scan" type="button">Scan groups</button>
+</header>
+<section class="scrollArea" aria-label="Group selection">
+<div class="selection" id="selection" hidden><label><input type="checkbox" id="selectAll" checked> Select all groups</label><div id="selectedCount" aria-live="polite">0 of 0 selected</div></div>
+<ul id="names"></ul>
+</section>
+<section class="actions">
+<label><input type="checkbox" id="ack"> I understand leaving groups removes my membership.</label>
+<button id="start" type="button" disabled>Leave selected groups</button><button id="stop" type="button">Stop</button>
+<p id="status" role="status">Open Outlook.com and select Groups.</p>
+<small>Keep the Outlook tab open. Stop at any time. Re-scan after scrolling the group list.</small>
+</section>
+<footer class="copyright">© 2026 CORE PCN</footer>
+<script src="popup.js"></script></body></html>
