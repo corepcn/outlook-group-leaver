@@ -1,10 +1,12 @@
-# Outlook Group Leaver (Firefox, experimental)
+# Outlook Group Leaver Add-on (Firefox)
 
-Bulk-leaves Outlook.com groups using the page controls on Outlook.com. This add-on doesn't ask for any personal or login information.
+Bulk leaves / un-joins your Outlook, Live, or Hotmail account from Outlook.com groups. 
 
-Only the `Your family` group is un-selected by default, but you can un-select any group you don't want to be removed from.
+Only the `Your family` group is un-selected by default (but you can un-select any group you don't want to be removed from).
 
-No information is gathered, no metrics or stats are sent to any third party.
+## How does it work?
+
+This add-on uses the existing page controls on Outlook.com. It does not change any system settings or Firefox settings. This plugin does not ask for any login information and won't gather any information about you or your computer. 
 
 ## Why does this exist
 
