@@ -20,13 +20,18 @@ GitHub Actions produces an unsigned `.xpi` and a source `.zip` for temporary tes
 
 The packaging workflow includes only extension runtime files and the license, so repository documentation and Git history are not part of the XPI. It preserves the project's public attribution and manifest metadata.
 
-1. Download and extract the GitHub Actions artifact ZIP.
-2. To use the source `.zip`, extract it. In Firefox, open `about:debugging`, select **This Firefox**, and click **Load Temporary Add-on**.
-3. Select `manifest.json` from the extracted source ZIP, or select the `.xpi` file directly.
-4. Open Outlook.com or refresh the Outlook.com page. Click the **Groups** section to view the groups you're a member of.
-5. Click the extension toolbar button (looks like a puzzle piece) and click **Scan groups**. Inspect the list of groups the extension detected.
-6. Check the acknowledgment, then click **Leave listed groups** and confirm. Keep the tab open.
-7. Monitor the status box in the Outlook tab.
+1. Download and extract the ZIP file.
+2. In Firefox, open `about:debugging`
+<img width="467" height="87" alt="image" src="https://github.com/user-attachments/assets/a9f64b2d-c42b-4b8f-a279-339a7771c89a" />
+
+3. Select **This Firefox**, and click **Load Temporary Add-on**
+<img width="970" height="251" alt="image" src="https://github.com/user-attachments/assets/c181bcd9-5e70-4b52-84f8-2ba01ae9f725" />
+
+5. Select `manifest.json` from the extracted source ZIP, or select the `.xpi` file directly.
+6. Open Outlook.com or refresh the Outlook.com page. Click the **Groups** section to view the groups you're a member of.
+7. Click the extension toolbar button (looks like a puzzle piece) and click **Scan groups**. Inspect the list of groups the extension detected.
+8. Check the acknowledgment, then click **Leave listed groups** and confirm. Keep the tab open.
+9. Monitor the status box in the Outlook tab.
 
 ## Version 2.8 Dismissible on-page status notification
 
