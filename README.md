@@ -20,6 +20,8 @@ GitHub Actions produces an unsigned `.xpi` and a source `.zip` for temporary tes
 
 The packaging workflow includes only extension runtime files and the license, so repository documentation and Git history are not part of the XPI. It preserves the project's public attribution and manifest metadata.
 
+Pushing a version tag triggers a GitHub Release build with both `.xpi` and `.zip` attached. Pushes to `main` will build and upload an Actions artifact without creating a release.
+
 1. Download and extract the GitHub Actions artifact ZIP.
 2. To use the source `.zip`, extract it. In Firefox, open `about:debugging`, select **This Firefox**, and click **Load Temporary Add-on**.
 3. Select `manifest.json` from the extracted source ZIP, or select the `.xpi` file directly.
